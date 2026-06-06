@@ -2,6 +2,56 @@
 
 const TOTAL_QUIZ_QUESTIONS = 10;
 
+const NUMBER_WORDS_TO_NINETEEN = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen"
+];
+
+const TENS_WORDS = [
+  "",
+  "",
+  "twenty",
+  "thirty",
+  "forty",
+  "fifty",
+  "sixty",
+  "seventy",
+  "eighty",
+  "ninety"
+];
+
+const PLURAL_MULTIPLIER_WORDS = [
+  "",
+  "ones",
+  "twos",
+  "threes",
+  "fours",
+  "fives",
+  "sixes",
+  "sevens",
+  "eights",
+  "nines",
+  "tens"
+];
+
 const state = {
   selectedTable: 2,
   practiceQuestion: null,
@@ -280,6 +330,22 @@ function showFinalScore() {
   elements.restartQuiz.focus();
 }
 
+function numberToWords(number) {
+  if (number < 20) {
+    return NUMBER_WORDS_TO_NINETEEN[number];
+  }
+
+  if (number === 100) {
+    return "one hundred";
+  }
+
+  const tens = Math.floor(number / 10);
+  const ones = number % 10;
+  return ones === 0
+    ? TENS_WORDS[tens]
+    : `${TENS_WORDS[tens]} ${NUMBER_WORDS_TO_NINETEEN[ones]}`;
+}
+
 // Read the selected table aloud using the browser's built-in voice.
 function speakSelectedTable() {
   if (!("speechSynthesis" in window)) {
@@ -290,7 +356,10 @@ function speakSelectedTable() {
   stopSpeaking();
   const sentences = Array.from({ length: 10 }, (_, index) => {
     const multiplier = index + 1;
-    return `${state.selectedTable} times ${multiplier} is ${state.selectedTable * multiplier}.`;
+    const tableWord = numberToWords(state.selectedTable);
+    const multiplierWord = PLURAL_MULTIPLIER_WORDS[multiplier];
+    const answerWord = numberToWords(state.selectedTable * multiplier);
+    return `${tableWord} ${multiplierWord} are ${answerWord}.`;
   });
   const utterance = new SpeechSynthesisUtterance(sentences.join(" "));
   utterance.rate = 0.85;
