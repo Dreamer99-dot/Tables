@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fun multiplication tables learning app for children.">
+  <title>Learn Multiplication Tables</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Multiplication Tables home">
+      <span aria-hidden="true">⭐</span>
+      <span>Math Stars</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-button active" type="button" data-section="home">Learn</button>
+      <button class="nav-button" type="button" data-section="practice">Practice</button>
+      <button class="nav-button" type="button" data-section="quiz">Quiz</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="app-section active" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">Math hero in progress!</p>
+        <h1 id="home-title">Learn Multiplication Tables</h1>
+        <p>Pick a number, read its table, and become a multiplication superstar.</p>
+      </div>
+
+      <div class="content-card table-picker-card">
+        <h2>Choose a table</h2>
+        <p class="section-note">Which number would you like to learn today?</p>
+        <div id="learn-table-buttons" class="number-grid" aria-label="Choose a multiplication table"></div>
+      </div>
+
+      <section id="learning-area" class="content-card learning-card" aria-labelledby="learning-title">
+        <div class="learning-heading">
+          <div>
+            <p class="eyebrow">Let’s learn</p>
+            <h2 id="learning-title">The 2 Times Table</h2>
+          </div>
+          <div class="speech-actions">
+            <button id="speak-table" class="button button-primary" type="button">
+              <span aria-hidden="true">🔊</span> Speak Table
+            </button>
+            <button id="stop-speaking" class="button button-secondary" type="button">
+              Stop Speaking
+            </button>
+          </div>
+        </div>
+        <div id="multiplication-table" class="multiplication-list"></div>
+        <p class="encouragement">Keep practicing. Every question makes your math muscles stronger!</p>
+      </section>
+    </section>
+
+    <section id="practice" class="app-section" aria-labelledby="practice-title" hidden>
+      <div class="section-intro">
+        <p class="eyebrow">Take your time</p>
+        <h1 id="practice-title">Practice Mode</h1>
+        <p>Choose a table and solve one question at a time.</p>
+      </div>
+
+      <div class="content-card control-card">
+        <label for="practice-table">I want to practice the</label>
+        <div class="select-row">
+          <select id="practice-table" class="table-select"></select>
+          <span>times table</span>
+        </div>
+      </div>
+
+      <div class="content-card question-card">
+        <p class="mini-label">Your question</p>
+        <p id="practice-question" class="big-question" aria-live="polite"></p>
+        <form id="practice-form" novalidate>
+          <label for="practice-answer">Type your answer</label>
+          <input id="practice-answer" class="answer-input" type="number" inputmode="numeric" autocomplete="off" required>
+          <button id="check-practice" class="button button-primary wide-button" type="submit">Check Answer</button>
+        </form>
+        <p id="practice-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <button id="next-practice" class="button button-accent wide-button" type="button" hidden>Next Question</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="app-section" aria-labelledby="quiz-title" hidden>
+      <div class="section-intro">
+        <p class="eyebrow">Ready for a challenge?</p>
+        <h1 id="quiz-title">Quiz Time</h1>
+        <p>Answer 10 questions and collect your stars.</p>
+      </div>
+
+      <div id="quiz-setup" class="content-card quiz-setup">
+        <fieldset>
+          <legend>Choose your quiz</legend>
+          <label class="choice-card">
+            <input type="radio" name="quiz-mode" value="single" checked>
+            <span>
+              <strong>One Table Quiz</strong>
+              <small>Practice one table from 1 to 10.</small>
+            </span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="quiz-mode" value="mixed">
+            <span>
+              <strong>Mixed Tables Quiz</strong>
+              <small>A fun mix of tables from 1 to 10.</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div id="quiz-table-choice" class="quiz-table-choice">
+          <label for="quiz-table">Choose a table</label>
+          <select id="quiz-table" class="table-select"></select>
+        </div>
+        <button id="start-quiz" class="button button-primary wide-button" type="button">Start Quiz</button>
+      </div>
+
+      <div id="quiz-play" class="content-card question-card" hidden>
+        <div class="quiz-status">
+          <span id="quiz-progress">Question 1 of 10</span>
+          <span id="quiz-score">Score: 0</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="quiz-question" class="big-question" aria-live="polite"></p>
+        <form id="quiz-form" novalidate>
+          <label for="quiz-answer">Type your answer</label>
+          <input id="quiz-answer" class="answer-input" type="number" inputmode="numeric" autocomplete="off" required>
+          <button id="check-quiz" class="button button-primary wide-button" type="submit">Check Answer</button>
+        </form>
+        <p id="quiz-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <button id="next-quiz" class="button button-accent wide-button" type="button" hidden>Next Question</button>
+      </div>
+
+      <div id="quiz-result" class="content-card result-card" aria-live="polite" hidden>
+        <div id="result-icon" class="result-icon" aria-hidden="true">⭐</div>
+        <h2>Quiz Complete!</h2>
+        <p id="final-score" class="final-score"></p>
+        <p id="result-message"></p>
+        <button id="restart-quiz" class="button button-primary" type="button">Try Another Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for curious young mathematicians <span aria-hidden="true">✨</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
